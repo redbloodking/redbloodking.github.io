@@ -1,456 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Zekai Zhan — Biomedical Engineering undergraduate at SUSTech, researching brain-computer interfaces and artificial intelligence.">
-    <title>Zekai Zhan</title>
-    <style>
-        :root {
-            --bg: #f8f9fb;
-            --card: #ffffff;
-            --text: #1f2328;
-            --muted: #5c6670;
-            --accent: #4f6ef7;
-            --accent-soft: #edf1ff;
-            --border: #e6e8ee;
-            --radius: 16px;
-            --shadow: 0 1px 2px rgba(20, 30, 60, .05), 0 10px 30px rgba(20, 30, 60, .06);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-
-        /* 背景装饰：两团柔和的渐变光斑 */
-        .glow {
-            position: fixed;
-            width: 480px;
-            height: 480px;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: .45;
-            pointer-events: none;
-            z-index: -1;
-        }
-        .glow-1 { background: #dbe4ff; top: -120px; right: -120px; }
-        .glow-2 { background: #ffe9d6; bottom: -160px; left: -140px; opacity: .35; }
-
-        .container {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 40px 24px 64px;
-        }
-
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-bottom: 48px;
-        }
-        .topbar nav { display: flex; gap: 26px; }
-        .topbar nav a {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            padding-bottom: 3px;
-            border-bottom: 2px solid transparent;
-            transition: color .2s, border-bottom-color .2s;
-        }
-        .topbar nav a:hover,
-        .topbar nav a.active {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-        }
-
-        /* 首屏区 */
-        header { animation: fadeUp .7s ease both; }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to   { opacity: 1; transform: none; }
-        }
-
-        /* 姓名 + 头像 */
-        .name-row {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-        .profile-avatar {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow);
-            background: var(--accent-soft);
-        }
-
-        h1 {
-            font-size: clamp(2.4rem, 7vw, 3.6rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.1;
-        }
-        .subtitle {
-            margin-top: 10px;
-            font-size: 1.15rem;
-            color: var(--muted);
-        }
-        .intro {
-            margin-top: 22px;
-            max-width: 620px;
-            color: var(--muted);
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 20px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: transform .15s, box-shadow .15s;
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            box-shadow: 0 6px 18px rgba(79, 110, 247, .32);
-        }
-        .btn-ghost {
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-        .btn-ghost:hover { box-shadow: var(--shadow); }
-
-        /* 通用板块 */
-        section { margin-top: 64px; scroll-margin-top: 24px; }
-        .section-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 24px;
-        }
-        .section-title::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            background: var(--accent);
-            border-radius: 50%;
-        }
-
-        /* 研究方向卡片 */
-        .interest-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-        .interest-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 22px 24px;
-            box-shadow: var(--shadow);
-            transition: transform .2s, box-shadow .2s;
-        }
-        .interest-card:hover { transform: translateY(-4px); }
-        .interest-icon {
-            width: 38px;
-            height: 38px;
-            display: grid;
-            place-items: center;
-            background: var(--accent-soft);
-            color: var(--accent);
-            border-radius: 10px;
-            margin-bottom: 14px;
-        }
-        .interest-title { font-weight: 700; font-size: 1rem; }
-        .interest-card p { margin-top: 6px; color: var(--muted); font-size: .92rem; }
-
-        /* 教育经历卡片 */
-        .edu-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px 26px;
-            box-shadow: var(--shadow);
-            transition: transform .2s, box-shadow .2s;
-        }
-        .edu-card:hover { transform: translateY(-4px); }
-        .edu-head {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 8px;
-        }
-        .edu-degree { font-size: 1.08rem; font-weight: 700; }
-        .edu-date {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 3px 10px;
-            border-radius: 999px;
-        }
-        .edu-school { margin-top: 6px; color: var(--muted); font-weight: 600; }
-        .edu-desc { margin-top: 10px; color: var(--muted); font-size: .95rem; }
-
-        /* 联系板块 */
-        .contact-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px 26px;
-            box-shadow: var(--shadow);
-        }
-        .contact-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-            margin-top: 14px;
-        }
-        .contact-email {
-            font-weight: 600;
-            color: var(--accent);
-            word-break: break-all;
-        }
-        .copy-feedback { color: #16a34a; font-size: 13px; font-weight: 600; }
-
-        /* 友链板块 */
-        .friends-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px 26px;
-            box-shadow: var(--shadow);
-        }
-        .friend-link {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--text);
-            transition: background .2s, transform .2s;
-        }
-        .friend-link:hover { background: var(--accent-soft); transform: translateY(-2px); }
-        .friend-main {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
-        .friend-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 1px solid var(--border);
-            background: var(--accent-soft);
-        }
-        .friend-name { font-weight: 700; font-size: 1rem; }
-        .friend-arrow {
-            color: var(--muted);
-            flex-shrink: 0;
-            transition: color .2s, transform .2s;
-        }
-        .friend-link:hover .friend-arrow { color: var(--accent); transform: translateX(3px); }
-
-        footer {
-            margin-top: 64px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 13px;
-            text-align: center;
-        }
-
-        /* 滚动到视口时淡入 */
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity .6s ease, transform .6s ease;
-        }
-        .reveal.visible { opacity: 1; transform: none; }
-
-        @media (max-width: 520px) {
-            .container { padding-top: 28px; }
-            .interest-grid { grid-template-columns: 1fr; }
-            .profile-avatar { width: 52px; height: 52px; }
-            .name-row { gap: 14px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zekai Zhan · EEG &amp; Brain–Computer Interfaces</title>
+  <meta name="description" content="Zekai Zhan, a biomedical engineering undergraduate at SUSTech. Research on EEG decoding, representation learning and brain–computer interfaces.">
+  <link rel="canonical" href="https://ulzzk.github.io/">
+  <link rel="icon" href="image/ULzzk.png">
+  <script>
+    try {
+      const theme = localStorage.getItem('zk-theme');
+      if (theme === 'dark') document.documentElement.dataset.theme = theme;
+      if (localStorage.getItem('zk-lang') === 'zh') document.documentElement.lang = 'zh-CN';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+  <script defer src="image/cortex.js"></script>
+  <script defer src="brain.js"></script>
 </head>
 <body>
-    <div class="glow glow-1"></div>
-    <div class="glow glow-2"></div>
-
-    <div class="container">
-        <div class="topbar">
-            <nav>
-                <a href="#about">About</a>
-                <a href="#research">Research</a>
-                <a href="#education">Education</a>
-                <a href="#friends">Friends</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
-
-        <header id="about">
-            <div class="name-row">
-                <img class="profile-avatar" src="image/ULzzk.png" alt="Zekai Zhan">
-                <h1>Zekai Zhan</h1>
-            </div>
-            <p class="subtitle">Undergraduate in Biomedical Engineering · Southern University of Science and Technology</p>
-            <p class="intro">I'm an undergraduate student at SUSTech, focusing on <strong>brain-computer interfaces</strong> and <strong>artificial intelligence</strong>. <!-- 改成你自己的自我介绍 --></p>
-            <div class="actions">
-                <a class="btn btn-primary" href="mailto:12511504@mail.sustech.edu.cn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                    Email Me
-                </a>
-                <a class="btn btn-ghost" href="#education">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
-                    My Education
-                </a>
-            </div>
-        </header>
-
-        <section id="research">
-            <h2 class="section-title">Research Interests</h2>
-            <div class="interest-grid">
-                <div class="interest-card reveal">
-                    <div class="interest-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                    </div>
-                    <div class="interest-title">Brain-Computer Interfaces</div>
-                    <p>Decoding neural signals to build direct pathways between the brain and machines. <!-- 改成你的一句话介绍 --></p>
-                </div>
-                <div class="interest-card reveal">
-                    <div class="interest-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M9 9h6v6H9z"/></svg>
-                    </div>
-                    <div class="interest-title">Artificial Intelligence</div>
-                    <p>Applying machine learning to real-world problems, especially in healthcare and neuroscience. <!-- 改成你的一句话介绍 --></p>
-                </div>
-            </div>
-        </section>
-
-        <section id="education">
-            <h2 class="section-title">Education</h2>
-            <div class="edu-card reveal">
-                <div class="edu-head">
-                    <span class="edu-degree">B.S. in Biomedical Engineering</span>
-                    <span class="edu-date">2025 — 2029</span>
-                </div>
-                <p class="edu-school">Southern University of Science and Technology</p>
-                <p class="edu-desc">GPA 3.96 / 4.0 · Research focus: brain-computer interfaces and artificial intelligence. <!-- 补充其他想展示的内容 --></p>
-            </div>
-        </section>
-
-        <section id="friends">
-            <h2 class="section-title">Friends</h2>
-            <div class="friends-card reveal">
-                <a class="friend-link" href="https://llmzyj.github.io/" target="_blank" rel="noopener noreferrer">
-                    <div class="friend-main">
-                        <img class="friend-avatar" src="image/llmzyj.jpg" alt="llmzyj">
-                        <div class="friend-name">llmzyj</div>
-                    </div>
-                    <svg class="friend-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-                </a>
-            </div>
-        </section>
-
-        <section id="contact">
-            <h2 class="section-title">Contact</h2>
-            <div class="contact-card reveal">
-                <p>Feel free to reach out — I'm always happy to talk about research and collaboration.</p>
-                <div class="contact-row">
-                    <span class="contact-email">12511504@mail.sustech.edu.cn</span>
-                    <button class="btn btn-ghost" id="copy-btn">Copy</button>
-                    <span class="copy-feedback" id="copy-feedback" hidden>Copied!</span>
-                </div>
-            </div>
-        </section>
-
-        <footer>© 2026 Zekai Zhan</footer>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.59.1.8-.25.8-.57V20.6c-3.26.7-3.95-1.38-3.95-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.8 2.74 1.28 3.4.98.1-.76.42-1.28.75-1.58-2.6-.29-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.2-3.14-.12-.3-.52-1.49.12-3.1 0 0 .98-.31 3.2 1.2a11.2 11.2 0 0 1 5.83 0c2.23-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.8.12 3.1.75.82 1.2 1.86 1.2 3.14 0 4.5-2.74 5.48-5.35 5.77.42.37.8 1.08.8 2.18v3.15c0 .32.21.68.81.57A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="wave" viewBox="0 0 48 24"><path d="M1 12h10l3-5 4 12 5-17 5 20 4-14 4 7 2-3h9"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#about"><img src="image/ULzzk.png" width="36" height="36" alt="">ULzzk</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button id="language" lang="zh-CN">中文</button>
+        <button id="theme" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.6 7.6 0 0 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+        <button id="menu" aria-controls="navigation" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+      </div>
     </div>
-
-    <script>
-        // 导航：点击后平滑滚动到对应板块
-        const navLinks = document.querySelectorAll('.topbar nav a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', e => {
-                const target = document.getElementById(link.getAttribute('href').slice(1));
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // 滚动时高亮当前所在板块对应的导航项
-        const spy = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(l => {
-                        l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
-                    });
-                }
-            });
-        }, { rootMargin: '-40% 0px -55% 0px' });
-        document.querySelectorAll('header[id], section[id]').forEach(s => spy.observe(s));
-
-        // 卡片滚动到视口时淡入
-        const revealObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.15 });
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-        // 复制邮箱按钮
-        const copyBtn = document.getElementById('copy-btn');
-        const feedback = document.getElementById('copy-feedback');
-        if (copyBtn) {
-            copyBtn.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText('12511504@mail.sustech.edu.cn');
-                    feedback.hidden = false;
-                    setTimeout(() => { feedback.hidden = true; }, 1600);
-                } catch { /* 剪贴板不可用（如 http 环境）时静默忽略 */ }
-            });
-        }
-    </script>
+  </header>
+  <main>
+    <section id="about">
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="eyebrow"><svg><use href="#wave"/></svg><span>Biomedical Engineering</span></div>
+          <h1>Zekai Zhan<span>.</span></h1>
+          <p id="bio">I’m an undergraduate at <strong>Southern University of Science and Technology (SUSTech)</strong>. My research focuses on <em>EEG decoding</em> and <em>brain–computer interfaces</em>.</p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:12511504@mail.sustech.edu.cn"><svg><use href="#mail"/></svg><span>Email me</span></a>
+            <a class="btn" href="https://github.com/ULzzk"><svg><use href="#github"/></svg>GitHub</a>
+          </div>
+        </div>
+        <figure class="art" hidden>
+          <canvas id="brain" role="img" width="1100" height="840" tabindex="0" aria-label="Cortical surface. Drag or use arrow keys to rotate, Home to reset."></canvas>
+          <figcaption>
+            <svg viewBox="0 0 24 24"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M4 12h16M12 3v3m0 12v3"/></svg>
+            <span>Drag to rotate</span>
+            <button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 1.5 9"/></svg></button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="publications" class="block">
+        <h2>Publications</h2>
+        <article class="paper">
+          <div class="diagram" aria-hidden="true">
+            <svg id="tridim" viewBox="0 0 340 245"></svg>
+          </div>
+          <div class="details">
+            <div class="meta"><a href="https://arxiv.org/abs/2609.19842"><span>arXiv preprint</span> ↗</a><i></i><time datetime="2026-09-17">Sep 2026</time></div>
+            <h3 lang="en"><a href="https://doi.org/10.48550/arXiv.2609.19842">Beyond Flattened Tokens: Structure-Preserving EEG Decoding with Reusable TriDim Blocks</a></h3>
+            <p class="authors" lang="en">Shiyue Su, Song Wang, <strong>Zekai Zhan</strong>, Junjie Zeng, Ziling Lu, Zongsheng Li, Xinyuan Ye, Zhiyuan Ma, Xinke Shen, Quanying Liu</p>
+            <p id="summary">TriDim keeps EEG channels, samples within a patch, and the sequence of patches on separate axes. Cross-axis attention lets the model learn how they interact.</p>
+            <div class="links">
+              <a href="https://arxiv.org/pdf/2609.19842"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1m7 0v6h6M9 13h6m-6 4h4"/></svg>PDF</a>
+              <a href="https://github.com/ncclab-sustech/TriDim_model"><svg><use href="#github"/></svg><span>Code</span></a>
+              <button id="cite"><svg viewBox="0 0 24 24"><path d="M9 6H3v7h5a5 5 0 0 1-5 5m18-12h-6v7h5a5 5 0 0 1-5 5"/></svg>BibTeX</button>
+              <a href="https://doi.org/10.48550/arXiv.2609.19842">DOI<svg><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="research" class="block">
+        <h2>Research interests</h2>
+        <div class="topics">
+          <div>
+            <svg viewBox="0 0 48 24"><use href="#wave"/></svg>
+            <h3>Brain–computer interfaces</h3>
+            <p>Which EEG patterns do people have in common? I’m interested in building decoders that work for people whose recordings were never part of the training data.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 42 26"><path d="m3 8 18-6 18 6-18 6zM3 13l18 6 18-6M3 18l18 6 18-6"/></svg>
+            <h3>EEG representation learning</h3>
+            <p>I study how AI models can learn from EEG at different time scales, from the shape of a short waveform to patterns that emerge over a longer recording.</p>
+          </div>
+        </div>
+      </section>
+      <section id="education" class="block">
+        <h2>Education</h2>
+        <div class="degree">
+          <h3>Southern University of Science and Technology</h3>
+          <span>2025 – 2029</span>
+          <p><span>B.S. in Biomedical Engineering</span> <b>·</b> GPA 3.96 / 4.0</p>
+        </div>
+      </section>
+      <section id="friends">
+        <h2>Friends</h2>
+        <a href="https://llmzyj.github.io/"><img src="image/llmzyj.jpg" width="32" height="32" loading="lazy" alt="">llmzyj<svg><use href="#arrow"/></svg></a>
+      </section>
+    </div>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>Questions about TriDim or ideas for a collaboration? I’d love to hear from you.</p>
+      <div class="address"><a href="mailto:12511504@mail.sustech.edu.cn">12511504@mail.sustech.edu.cn</a><button id="copy-email" aria-label="Copy email address"><svg><use href="#copy"/></svg></button></div>
+      <div class="closing"><span>© 2026 Zekai Zhan</span><a href="#about"><span>Back to top</span><svg><use href="#arrow"/></svg></a></div>
+    </div>
+  </footer>
+  <dialog aria-labelledby="citation-title">
+    <div class="dialog-head"><h3 id="citation-title">BibTeX</h3><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <pre id="bib">@misc{su2026tridim,
+  title = {Beyond Flattened Tokens: Structure-Preserving {EEG} Decoding with Reusable {TriDim} Blocks},
+  author = {Shiyue Su and Song Wang and Zekai Zhan and Junjie Zeng and Ziling Lu and Zongsheng Li and Xinyuan Ye and Zhiyuan Ma and Xinke Shen and Quanying Liu},
+  year = {2026},
+  eprint = {2609.19842},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  doi = {10.48550/arXiv.2609.19842},
+  url = {https://arxiv.org/abs/2609.19842}
+}</pre>
+    <button class="btn primary" id="copy-bib"><svg><use href="#copy"/></svg><span>Copy BibTeX</span></button>
+    <div role="status"></div>
+  </dialog>
+  <div role="status" id="toast"></div>
 </body>
 </html>
