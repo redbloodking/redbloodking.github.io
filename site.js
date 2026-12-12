@@ -23,8 +23,8 @@
   function scrollSpy() {
     const bottom = window.scrollY + innerHeight >= root.scrollHeight - 3;
     const target = anchors.find(link => link.hash === location.hash);
-    const active = bottom ? (target && $(target.hash).getBoundingClientRect().top >= 59 ? target : anchors.at(-1)) :
-      anchors.filter(link => $(link.hash).getBoundingClientRect().top <= innerHeight * .32).at(-1) || anchors[0];
+    const active = window.scrollY < 2 ? (bottom && target || anchors[0]) : bottom ? (target && $(target.hash).getBoundingClientRect().top >= 59 ? target : anchors.at(-1)) :
+      anchors.filter(link => $(link.hash).getBoundingClientRect().top <= Math.min(innerHeight * .32, 300)).at(-1) || anchors[0];
     for (const a of anchors) {
       if (a === active) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
