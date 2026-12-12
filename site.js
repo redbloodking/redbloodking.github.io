@@ -47,7 +47,7 @@
   const translations = {
     'nav a:nth-child(1)':'简介','nav a:nth-child(2)':'论文','nav a:nth-child(3)':'研究方向',
     'nav a:nth-child(4)':'教育经历','nav a:nth-child(5)':'联系',
-    '.eyebrow span':'生物医学工程','h1':'詹泽铠<span>.</span>',
+    '.eyebrow span':'生物医学工程','h1':'詹泽铠',
     '#bio':'我在<strong>南方科技大学（SUSTech）</strong>攻读生物医学工程学士学位，主要研究<em>脑电信号解码</em>与<em>脑机接口</em>，探索如何用人工智能理解大脑活动。',
     '.actions span':'联系我','figcaption span':'拖动旋转',
     '#publications h2':'学术论文','.meta span':'arXiv 预印本','time':'2026 年 9 月',
